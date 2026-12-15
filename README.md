@@ -10,11 +10,11 @@ Les services web sont publiés via le reverse proxy de
 ```mermaid
 flowchart LR
     U[Navigateur] -->|tunnel SSH :8080| P[proxy nginx]
-    subgraph proxy-net
+    subgraph net_proxy["proxy-net"]
         P --> A[adminer]
         P --> API[api Flask/gunicorn]
     end
-    subgraph default
+    subgraph net_default["default"]
         A --> DB[(PostgreSQL 17)]
         API --> DB
     end
@@ -39,6 +39,12 @@ cp .env.example .env              # puis renseigner les valeurs
 chmod 600 .env
 docker compose up -d --build
 docker compose ps                 # tous les services doivent être healthy
+```
+
+## Test
+
+```bash
+curl -s -H "Host: api.localhost" http://127.0.0.1:8080/machines
 ```
 
 ## Sécurité
