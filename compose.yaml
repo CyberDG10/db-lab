@@ -26,6 +26,26 @@ services:
       db:
         condition: service_healthy
 
+  api:
+    build: ./api
+    image: machines-api:1.0
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_NAME: test
+    networks:
+      - default
+      - proxy-net
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
 volumes:
   dbdata:
 
