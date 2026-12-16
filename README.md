@@ -1,3 +1,5 @@
+![CI](https://github.com/CyberDG10/db-lab/actions/workflows/ci.yml/badge.svg)
+
 # db-lab : PostgreSQL + Adminer + API Flask
 
 Stack Docker Compose : une base PostgreSQL, son interface d'administration
