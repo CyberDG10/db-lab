@@ -96,4 +96,4 @@ ALTER TABLE ONLY public.machines
 CREATE ROLE api_ro LOGIN PASSWORD 'ci';
 GRANT CONNECT ON DATABASE test TO api_ro;
 GRANT USAGE ON SCHEMA public TO api_ro;
-GRANT SELECT ON machines TO api_ro;
+GRANT SELECT ON public.machines TO api_ro;
