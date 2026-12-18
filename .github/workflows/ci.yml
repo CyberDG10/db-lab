@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Créer un .env de test
-        run: printf "POSTGRES_USER=ci\nPOSTGRES_PASSWORD=ci\nPOSTGRES_DB=test\n" > .env
+        run: printf "POSTGRES_USER=ci\nPOSTGRES_PASSWORD=ci\nPOSTGRES_DB=test\nAPI_DB_USER=api_ro\nAPI_DB_PASSWORD=ci\n" > .env
 
       - name: Créer le réseau externe
         run: docker network create proxy-net

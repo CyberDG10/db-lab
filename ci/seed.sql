@@ -93,3 +93,7 @@ ALTER TABLE ONLY public.machines
 
 \unrestrict r3xEy7U5YK6UmuwChdm29LLHGAHjxgbcadEn35conL4aPkSh52RUXrHdCg80tHF
 
+CREATE ROLE api_ro LOGIN PASSWORD 'ci';
+GRANT CONNECT ON DATABASE test TO api_ro;
+GRANT USAGE ON SCHEMA public TO api_ro;
+GRANT SELECT ON machines TO api_ro;
